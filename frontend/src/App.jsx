@@ -53,7 +53,7 @@ function App() {
 
   // DELETE: Remove an item
   const handleDelete = (id) => {
-    fetch(`https://transition-tese.onrender.com/api/items${id}`, {
+    fetch(`https://transition-tese.onrender.com/api/items/${id}`, {
       method: 'DELETE',
     }).then(() => {
       fetchItems(); // Refresh list
