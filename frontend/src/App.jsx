@@ -11,7 +11,7 @@ function App() {
   }, []);
 
   const fetchItems = () => {
-    fetch('http://localhost:5000/api/items')
+    fetch('https://transition-tese.onrender.com/api/items')
       .then(res => res.json())
       .then(data => setItems(data));
   };
@@ -23,7 +23,7 @@ function App() {
 
     if (editId) {
       // Update existing item
-      fetch(`http://localhost:5000/api/items/${editId}`, {
+      fetch(`https://transition-tese.onrender.com/api/items/${editId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: inputValue })
@@ -34,7 +34,7 @@ function App() {
       });
     } else {
       // Create new item
-      fetch('http://localhost:5000/api/items', {
+      fetch('https://transition-tese.onrender.com/api/items', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: inputValue })
@@ -53,7 +53,7 @@ function App() {
 
   // DELETE: Remove an item
   const handleDelete = (id) => {
-    fetch(`http://localhost:5000/api/items/${id}`, {
+    fetch(`https://transition-tese.onrender.com/api/items${id}`, {
       method: 'DELETE',
     }).then(() => {
       fetchItems(); // Refresh list
